@@ -18,9 +18,9 @@ You saved a reel months ago. Now you need it, and you can't find it. Open Dubki,
 
 ## Watch how it works
 
-<a href="docs/dubki.mp4"><img src="docs/images/video.png" alt="Play the video: how to use Dubki" width="100%"></a>
+<img src="docs/images/how-to.gif" alt="How to use Dubki: download it, try the sample reels, get your saves from Instagram, then type what you remember to find a reel" width="100%">
 
-85 seconds, from the download to finding a reel. It has captions and no sound.
+85 seconds, with captions and no sound. For a sharper copy, [download the video](docs/dubki.mp4?raw=1).
 
 ## Install it
 
