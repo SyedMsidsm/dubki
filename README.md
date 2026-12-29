@@ -3,7 +3,7 @@
 <p align="center"><a href="../../releases/latest/download/Dubki-Setup.exe"><img src="docs/images/download.png" alt="Download for Windows" width="300"></a></p>
 
 <p align="center">Windows 10 and 11 · Free · No Instagram login · English, Arabic and Urdu<br>
-<a href="#install-it">Install</a> · <a href="#bring-in-your-reels">Bring in your reels</a> · <a href="#put-it-on-your-phone">Phone</a> · <a href="#questions">Questions</a> · <a href="#for-developers">For developers</a></p>
+<a href="#watch-how-it-works">Video</a> · <a href="#install-it">Install</a> · <a href="#bring-in-your-reels">Bring in your reels</a> · <a href="#put-it-on-your-phone">Phone</a> · <a href="#questions">Questions</a> · <a href="#for-developers">For developers</a></p>
 
 You saved a reel months ago. Now you need it, and you can't find it. Open Dubki, type `tired dinner` or `leaking tap`, and the right reel comes up.
 
@@ -15,6 +15,12 @@ You saved a reel months ago. Now you need it, and you can't find it. Open Dubki,
 - **On your phone too**, with your laptop off and no internet.
 
 *Dubki* (ڈبکی) is Urdu for a quick dip. The reels in these pictures are made up.
+
+## Watch how it works
+
+<a href="docs/dubki.mp4"><img src="docs/images/video.png" alt="Play the video: how to use Dubki" width="100%"></a>
+
+85 seconds, from the download to finding a reel. It has captions and no sound.
 
 ## Install it
 
@@ -118,7 +124,7 @@ laptop-app/   the window: maachis.pyw serves web/ to this PC only
 phone-app/    the web app for the phone, with no build step
 installer/    build.py makes dist/Dubki-Setup.exe (needs Python 3.12 and NSIS)
 tests/        npm test (needs Node 22 or newer and Python)
-docs/         the spec, and the pictures on this page
+docs/         the spec, and the pictures and video on this page
 ```
 
 - To run it from the code, install Python 3.12 and run `powershell -ExecutionPolicy Bypass -File setup.ps1`. It puts Dubki on your Desktop.
