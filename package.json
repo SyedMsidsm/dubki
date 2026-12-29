@@ -1,0 +1,10 @@
+{
+  "name": "dubki",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/web.test.mjs && python -m unittest discover tests",
+    "stamp": "node tests/stamp.mjs"
+  }
+}

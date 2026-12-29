@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Dubki</title>
+<meta name="description" content="Find any reel you saved by typing what you remember.">
+<meta name="theme-color" content="#1D4B4C">
+<link rel="icon" href="logo/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="app" class="app phone" data-screen="">
+
+  <div id="main" class="main">
+    <header id="top" class="top">
+      <p class="brand"><span id="badge"></span><b>Dubki</b></p>
+      <button id="settings" class="cog" type="button" aria-label="Settings"></button>
+      <div class="pipe" aria-hidden="true"></div>
+      <label class="tube">
+        <span class="hide">Find a reel</span>
+        <i id="fill" class="fill" aria-hidden="true"></i>
+        <input id="q" type="text" placeholder="Type what you remember" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" dir="auto">
+        <button id="clear" type="button" hidden>Clear</button>
+      </label>
+    </header>
+    <div class="edge" aria-hidden="true"></div>
+
+    <ul id="boxes" class="boxes cave" aria-label="Boxes"></ul>
+
+    <section id="list" class="list cave" aria-labelledby="list-name">
+      <div class="list-head">
+        <h1 id="list-name" dir="auto"></h1>
+        <button id="rename" class="quiet" type="button">Rename</button>
+      </div>
+      <p id="made-up" class="made-up" hidden>These 20 reels are made up. <button id="own" class="quiet" type="button">Use my own reels</button></p>
+      <form id="name-form" hidden novalidate>
+        <label for="name-input">New name for this box</label>
+        <div><input id="name-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" dir="auto" aria-describedby="name-error"><button class="small-btn" type="submit">Save name</button></div>
+        <p id="name-error" role="alert"></p>
+      </form>
+      <p id="count" class="hide" aria-live="polite"></p>
+      <ul id="rows"></ul>
+    </section>
+
+    <main id="tank" class="tank cave">
+      <button id="card-shut" class="small-btn card-shut" type="button">Back to the list</button>
+      <div id="sign" class="sign">
+        <article id="card" class="plate card" aria-live="polite"></article>
+        <button id="open" class="open" type="button"><span>Open in Instagram</span></button>
+        <p id="gone" class="open lost" hidden>Instagram no longer shows this reel. Your card stays here.</p>
+        <nav class="turn" aria-label="Other reels in this list">
+          <button id="before" class="quiet" type="button">Previous</button>
+          <span id="place"></span>
+          <button id="after" class="quiet" type="button">Next</button>
+        </nav>
+      </div>
+      <div id="water" class="water" aria-hidden="true">
+        <i class="wave back"></i>
+        <div id="swimmer" class="swimmer"></div>
+        <div id="bottles" class="bottles"></div>
+        <i class="wave front"></i>
+      </div>
+    </main>
+  </div>
+
+  <!-- First open -->
+  <section id="first" class="first">
+    <canvas id="dig" aria-hidden="true"></canvas>
+    <div class="first-words">
+      <h1 class="name"><b>Dubki</b> <span lang="ur" dir="rtl">ڈبکی</span></h1>
+      <p class="promise">Your saved reels are buried down here. Type what you remember, and the right one floats up.</p>
+      <p id="iphone" class="say" hidden>On an iPhone, do this first: press Share, then “Add to Home Screen”, and open Dubki from there. It keeps its reels apart from Safari.</p>
+      <div class="choices">
+        <button id="to-steps" class="plate choice" type="button"><span id="choice-art" class="choice-art"></span><b>Use my Instagram export</b><span>No laptop needed. Bring in everything you saved</span></button>
+        <button id="to-file" class="plate choice" type="button"><b>Open the file from my laptop</b><span>In Dubki there: Settings, then “Save the file for your phone”</span></button>
+      </div>
+      <p id="w-say" class="say bad" role="status"></p>
+      <button id="demo" class="quiet" type="button">Look around with 20 sample reels</button>
+    </div>
+    <p id="dig-tip" class="dig-tip" aria-hidden="true"></p>
+    <div id="dig-prize" class="dig-prize" aria-hidden="true"></div>
+  </section>
+
+  <!-- Export steps -->
+  <section id="steps" class="scene">
+    <div class="plate stepping">
+      <button class="quiet back" type="button">Back</button>
+      <h2>Get your export from Instagram</h2>
+      <ol id="stations" class="stations"></ol>
+      <div id="step" class="step" aria-live="polite"></div>
+      <p id="steps-say" class="say" role="status"></p>
+      <div class="ends"><button id="step-back" class="quiet" type="button">Step back</button><button id="step-next" class="open" type="button"><span id="step-words">Next step</span></button></div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name" inert>
+    <div class="plate sheet-in">
+      <button id="sheet-shut" class="quiet back" type="button">Close</button>
+      <h2 id="sheet-name">Settings</h2>
+      <h3>Your reels</h3>
+      <p id="made" class="about"></p>
+      <button id="more" class="wide" type="button">Use an Instagram export</button>
+      <button id="newer" class="wide" type="button">Open the file from my laptop</button>
+      <p id="s-say" class="say bad" role="status"></p>
+      <button id="show-gone" class="wide" type="button"></button>
+      <fieldset><legend>Colours</legend>
+        <label><input type="radio" name="look" value="auto"><span>Same as phone</span></label>
+        <label><input type="radio" name="look" value="day"><span>Day</span></label>
+        <label><input type="radio" name="look" value="night"><span>Night</span></label>
+      </fieldset>
+      <h3>Private</h3>
+      <p>Your reels stay on this phone. Search works with no internet and with your laptop off.</p>
+    </div>
+  </section>
+
+  <p id="toast" class="toast" role="status"></p>
+</div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<input id="zip" type="file" accept=".zip,.json,application/zip,application/x-zip-compressed,application/json" multiple hidden>
+<noscript>Dubki needs JavaScript to show your reels.</noscript>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# Your own reels and everything made from them. Never commit these.
+/data/
+/library/
+instagram-*/
+instagram-*.zip
+your_instagram_activity/
+saved_posts*.json
+saved_collections*.json
+maachis-cards*.json
+dubki-cards*.json
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+
+# The app window's own browser profile
+window-data/
+
+# Downloaded media and AI models
+*.mp4
+*.webm
+*.m4a
+*.mp3
+*.wav
+*.gguf
+*.onnx
+*.safetensors
+models/
+
+# Hikidashi is a separate project with its own licence. Keep it beside this one.
+/hikidashi/
+/vendor/
+/tools/
+
+# What installer/build.py makes
+/dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Tools
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.code-review-graph/
+test-results/
+*.log

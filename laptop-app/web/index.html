@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubki</title>
+<meta name="theme-color" content="#1D4B4C">
+<link rel="icon" href="logo/icon-small.svg" type="image/svg+xml">
+<link rel="icon" href="logo/icon-192.png" sizes="192x192" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" class="app" data-screen="">
+
+  <!-- The main window -->
+  <div id="main" class="main">
+    <header class="top">
+      <p class="brand"><span id="badge"></span><b>Dubki</b></p>
+      <div class="pipe" aria-hidden="true"></div>
+      <label class="tube">
+        <span class="hide">Find a reel</span>
+        <i id="fill" class="fill" aria-hidden="true"></i>
+        <input id="q" type="text" placeholder="Type what you remember" autocomplete="off" spellcheck="false" dir="auto">
+        <button id="clear" type="button" hidden>Clear</button>
+      </label>
+      <button id="settings" class="cog" type="button" aria-label="Settings"></button>
+    </header>
+    <div class="edge" aria-hidden="true"></div>
+
+    <nav class="side" aria-label="Boxes">
+      <ul id="boxes" class="boxes cave"></ul>
+      <section id="work" class="work" aria-label="Reading your reels" hidden>
+        <div class="depth" aria-hidden="true"><i class="hose"></i><span id="work-diver"></span><i class="bubbles"><b></b><b></b><b></b></i></div>
+        <p id="work-count" class="work-count"></p>
+        <div id="bar" class="bar" role="progressbar" aria-labelledby="work-count" aria-valuemin="0"><i></i></div>
+        <p id="work-now" class="work-now"></p>
+        <button id="go" class="small-btn" type="button"></button>
+      </section>
+    </nav>
+
+    <section class="list cave" aria-labelledby="list-name">
+      <div class="list-head">
+        <h1 id="list-name" dir="auto"></h1>
+        <button id="rename" class="quiet" type="button">Rename</button>
+      </div>
+      <form id="name-form" hidden novalidate>
+        <label for="name-input">New name for this box</label>
+        <div><input id="name-input" type="text" maxlength="24" autocomplete="off" dir="auto"><button class="small-btn" type="submit">Save name</button></div>
+        <p id="name-error" role="alert"></p>
+      </form>
+      <p id="count" class="hide" aria-live="polite"></p>
+      <ul id="rows"></ul>
+    </section>
+
+    <main id="tank" class="tank cave">
+      <button id="card-shut" class="small-btn card-shut" type="button">Back to the list</button>
+      <div class="stream" aria-hidden="true"></div>
+      <div id="sign" class="sign">
+        <article id="card" class="plate card" aria-live="polite"></article>
+        <button id="open" class="open" type="button"><span>Open in Instagram</span><kbd>Enter</kbd></button>
+        <p id="gone" class="open lost" hidden></p>
+      </div>
+      <div id="water" class="water">
+        <i class="wave back" aria-hidden="true"></i>
+        <div id="swimmer" class="swimmer" aria-hidden="true"></div>
+        <div id="bottles" class="bottles" aria-hidden="true"></div>
+        <i class="wave front" aria-hidden="true"></i>
+        <p id="tip" class="tip" dir="auto" aria-hidden="true"></p>
+      </div>
+    </main>
+  </div>
+
+  <!-- First open, and "Bring in more reels" -->
+  <section id="first" class="first">
+    <canvas id="dig" aria-hidden="true"></canvas>
+    <div class="first-words">
+      <h1 class="name"><b>Dubki</b> <span lang="ur" dir="rtl">ڈبکی</span></h1>
+      <p class="promise">Your saved reels are buried down here. Type what you remember, and the right one floats up.</p>
+      <div class="choices">
+        <button id="to-paste" class="plate choice" type="button"><span class="choice-art" data-art="links"></span><b>Paste reel links</b><span>Start now with a few</span></button>
+        <button id="to-steps" class="plate choice" type="button"><span class="choice-art" data-art="zip"></span><b>Use my Instagram export</b><span>Bring in everything you saved</span></button>
+      </div>
+      <button id="demo" class="quiet" type="button">Look around with 20 sample reels</button>
+      <button id="home" class="quiet" type="button" hidden></button>
+    </div>
+    <p id="dig-tip" class="dig-tip" aria-hidden="true"></p>
+    <div id="dig-prize" class="dig-prize" aria-hidden="true"></div>
+  </section>
+
+  <!-- Paste links -->
+  <section id="paste" class="scene">
+    <form id="paste-form" class="plate pasting">
+      <button class="quiet back" type="button">Back</button>
+      <h2>Paste reel links</h2>
+      <label for="links">One link or many. A whole chat with links in it works too.</label>
+      <textarea id="links" rows="5" spellcheck="false" placeholder="https://www.instagram.com/reel/…"></textarea>
+      <div id="catch" class="catch" aria-hidden="true"></div>
+      <p id="links-say" class="say" role="status"></p>
+      <div class="ends"><button id="add-links" class="open" type="submit" disabled><span id="add-words">Add reels</span></button></div>
+    </form>
+  </section>
+
+  <!-- Export steps -->
+  <section id="steps" class="scene">
+    <div class="plate stepping">
+      <button class="quiet back" type="button">Back</button>
+      <h2>Get your export from Instagram</h2>
+      <ol id="stations" class="stations"></ol>
+      <div id="step" class="step" aria-live="polite"></div>
+      <p id="steps-say" class="say" role="status"></p>
+      <div class="ends"><button id="step-back" class="quiet" type="button">Step back</button><button id="step-next" class="open" type="button"><span id="step-words">Next step</span></button></div>
+    </div>
+    <input id="zip" type="file" accept=".zip,application/zip" hidden>
+    <input id="folder" type="file" webkitdirectory hidden>
+  </section>
+
+  <!-- Settings -->
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name" inert>
+    <div class="plate sheet-in">
+      <button id="sheet-shut" class="quiet back" type="button">Close</button>
+      <h2 id="sheet-name">Settings</h2>
+      <fieldset><legend>Colours</legend>
+        <label><input type="radio" name="look" value="auto"><span>Same as laptop</span></label>
+        <label><input type="radio" name="look" value="day"><span>Day</span></label>
+        <label><input type="radio" name="look" value="night"><span>Night</span></label>
+      </fieldset>
+      <form id="which"><fieldset class="tall"><legend>Which AI?</legend>
+        <label><input type="radio" name="ai" value="ours"><span>Dubki's AI</span></label>
+        <label><input type="radio" name="ai" value="own"><span>My own AI on this PC</span></label>
+        <label><input type="radio" name="ai" value="online"><span>My API key (online)</span></label>
+      </fieldset>
+      <div data-ai="ours"><p>Free, and everything stays on this PC.</p></div>
+      <div data-ai="own">
+        <p>Free, and everything stays on this PC. It must be a model in Ollama that can see pictures.</p>
+        <label for="own-pick">Model</label>
+        <select id="own-pick"></select>
+        <label id="own-other" for="own-name">Its name on ollama.com
+          <input id="own-name" type="text" spellcheck="false" autocomplete="off" placeholder="qwen3.5:4b"></label>
+      </div>
+      <div data-ai="online">
+        <p class="warn">Pictures, captions and spoken words from your reels go to this company, and it charges you. The sound stays here.</p>
+        <label>Address <input id="ai-address" type="text" list="ai-places" spellcheck="false" autocomplete="off" placeholder="https://api.openai.com/v1"></label>
+        <datalist id="ai-places"><option value="https://api.openai.com/v1">OpenAI</option><option value="https://openrouter.ai/api/v1">OpenRouter</option></datalist>
+        <label>Model <input id="ai-model" type="text" spellcheck="false" autocomplete="off" placeholder="One that can see pictures"></label>
+        <label>Key <input id="ai-key" class="secret" type="text" spellcheck="false" autocomplete="off"></label>
+        <p>Windows keeps the key safe on this PC. After 10 cards, Dubki stops and asks you before it reads the rest.</p>
+      </div>
+      <button id="use-ai" class="wide" type="submit"></button>
+      <p id="ai-say" class="say" role="status"></p></form>
+      <h3>Your reels</h3>
+      <button id="more" class="wide" type="button"></button>
+      <button id="to-phone" class="wide" type="button">Save the file for your phone</button>
+      <h3>Reels that won't open</h3>
+      <button id="show-gone" class="wide" type="button"></button>
+      <button id="again" class="wide" type="button"></button>
+      <div class="not-phone"><h3>Keys</h3>
+      <dl>
+        <div><dt>Any letter</dt><dd>Start a search</dd></div>
+        <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Move through the reels</dd></div>
+        <div><dt><kbd>Enter</kbd></dt><dd>Open in Instagram</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Clear, then all reels</dd></div>
+      </dl></div>
+    </div>
+  </section>
+
+  <p id="toast" class="toast" role="status"></p>
+</div>
+<noscript>Dubki needs JavaScript to show your reels.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
