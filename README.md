@@ -20,7 +20,7 @@ You saved a reel months ago. Now you need it, and you can't find it. Open Dubki,
 
 <img src="docs/images/how-to.gif" alt="How to use Dubki: download it, try the sample reels, get your saves from Instagram, then type what you remember to find a reel" width="100%">
 
-85 seconds, with captions and no sound. For a sharper copy, [download the video](docs/dubki.mp4?raw=1).
+85 seconds, with captions. The picture above has no sound. To hear the voice, [download the video](docs/dubki.mp4?raw=1). Voice by [ElevenLabs](https://elevenlabs.io).
 
 ## Install it
 
